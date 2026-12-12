@@ -7,6 +7,7 @@ import { projects } from '../data/content';
 import { caseStudies } from '../data/caseStudies';
 import { projectCover, projectImages } from '../data/projectMedia';
 import WorldPage from '../worlds/WorldPage';
+import HoloCard from '../fx/HoloCard';
 import { hasWorldPage } from '../worlds/shared';
 import { useWorld } from '../lib/worldContext';
 
@@ -75,17 +76,19 @@ function ConstellationProjects() {
               y={24}
               className={`project-card ${featured ? 'project-card--featured' : ''}`}
             >
-              {internalHref ? (
-                <Link to={internalHref} className="project-card__link">
-                  {inner}
-                </Link>
-              ) : href ? (
-                <a href={href} target="_blank" rel="noreferrer" className="project-card__link">
-                  {inner}
-                </a>
-              ) : (
-                <div className="project-card__link">{inner}</div>
-              )}
+              <HoloCard max={featured ? 4 : 8}>
+                {internalHref ? (
+                  <Link to={internalHref} className="project-card__link">
+                    {inner}
+                  </Link>
+                ) : href ? (
+                  <a href={href} target="_blank" rel="noreferrer" className="project-card__link">
+                    {inner}
+                  </a>
+                ) : (
+                  <div className="project-card__link">{inner}</div>
+                )}
+              </HoloCard>
             </Reveal>
           );
         })}

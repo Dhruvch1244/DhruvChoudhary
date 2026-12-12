@@ -15,9 +15,12 @@ import { useWorld } from '../lib/worldContext';
 import ProjectImg from '../components/ProjectImg';
 import { projectCover } from '../data/projectMedia';
 import WorldPage from '../worlds/WorldPage';
-import { hasWorldPage } from '../worlds/shared';
+import HeroOrb from '../fx/HeroOrb';
+import HoloCard from '../fx/HoloCard';
+import Scramble from '../fx/Scramble';
+import { hasWorldPage, FEATURED_SLUGS } from '../worlds/shared';
 
-const FEATURED = ['selecta', 'dsgn', 'lyric-viewer', 'kaabo'];
+const FEATURED = FEATURED_SLUGS;
 const CASE_STUDY_SLUGS = new Set(caseStudies.map((c) => c.slug));
 const lyricOverlay = getCaseStudy('lyric-viewer')!;
 const TICKER = skillGroups.flatMap((g) => g.items).filter((_, i) => i % 2 === 0).slice(0, 10);
@@ -33,7 +36,18 @@ function ConstellationHome() {
 
   return (
     <>
-      <motion.section className="hero" ref={heroRef} style={{ y: heroY, opacity: heroOpacity, scale: heroScale }}>
+      <motion.section className="hero hero--orb" ref={heroRef} style={{ y: heroY, opacity: heroOpacity, scale: heroScale }}>
+        <motion.div
+          className="hero__orb"
+          initial={{ opacity: 0, scale: 0.85 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <HeroOrb />
+          <span className="hero__orb-hint" aria-hidden="true">
+            drag to spin
+          </span>
+        </motion.div>
         <motion.p
           key={world.id}
           className="eyebrow"
@@ -128,41 +142,53 @@ function ConstellationHome() {
       <section className="products">
         <Reveal>
           <p className="eyebrow">Try them yourself</p>
-          <h2 className="section-title">Live products, not demos</h2>
+          <h2 className="section-title">
+            <Scramble text="Live products, not demos" />
+          </h2>
         </Reveal>
         <div className="products__grid">
-          <Reveal className="products__card" delay={0.05}>
-            <h3 className="products__name">{kaabo.name}</h3>
-            <p className="products__tagline">{kaabo.tagline}</p>
-            <div className="products__actions">
-              <a href={kaabo.liveUrl} target="_blank" rel="noreferrer" className="btn-outline">
-                Play now <Arrow className="text-link__arrow" />
-              </a>
-              <Link to="/kaabo" className="text-link">
-                How it works
-              </Link>
+          <Reveal className="products__card products__card--holo" delay={0.05}>
+            <HoloCard>
+              <div className="products__inner">
+                <h3 className="products__name">{kaabo.name}</h3>
+                <p className="products__tagline">{kaabo.tagline}</p>
+                <div className="products__actions">
+                  <a href={kaabo.liveUrl} target="_blank" rel="noreferrer" className="btn-outline">
+                    Play now <Arrow className="text-link__arrow" />
+                  </a>
+                  <Link to="/kaabo" className="text-link">
+                    How it works
+                  </Link>
+                </div>
+                <KaaboLiveBadge />
             </div>
-            <KaaboLiveBadge />
+            </HoloCard>
           </Reveal>
 
-          <Reveal className="products__card" delay={0.1}>
-            <h3 className="products__name">{lyricOverlay.name}</h3>
-            <p className="products__tagline">{lyricOverlay.tagline}</p>
-            <div className="products__actions">
-              <a href={lyricOverlay.liveUrl} target="_blank" rel="noreferrer" className="btn-outline">
-                Get it <Arrow className="text-link__arrow" />
-              </a>
-              <a href={lyricOverlay.demoUrl} target="_blank" rel="noreferrer" className="text-link">
-                Try the browser demo
-              </a>
+          <Reveal className="products__card products__card--holo" delay={0.1}>
+            <HoloCard>
+              <div className="products__inner">
+                <h3 className="products__name">{lyricOverlay.name}</h3>
+                <p className="products__tagline">{lyricOverlay.tagline}</p>
+                <div className="products__actions">
+                  <a href={lyricOverlay.liveUrl} target="_blank" rel="noreferrer" className="btn-outline">
+                    Get it <Arrow className="text-link__arrow" />
+                  </a>
+                  <a href={lyricOverlay.demoUrl} target="_blank" rel="noreferrer" className="text-link">
+                    Try the browser demo
+                  </a>
+                </div>
             </div>
+            </HoloCard>
           </Reveal>
         </div>
       </section>
 
       <section className="selected-work">
         <Reveal>
-          <h2 className="section-title">Selected work</h2>
+          <h2 className="section-title">
+            <Scramble text="Selected work" />
+          </h2>
         </Reveal>
         <div className="work-list">
           {featured.map((p, i) => {
@@ -208,7 +234,9 @@ function ConstellationHome() {
       <section className="elsewhere">
         <Reveal>
           <p className="eyebrow">Off the clock</p>
-          <h2 className="section-title">Elsewhere</h2>
+          <h2 className="section-title">
+            <Scramble text="Elsewhere" />
+          </h2>
         </Reveal>
         <div className="elsewhere__grid">
           <Reveal className="elsewhere__col" delay={0.05}>

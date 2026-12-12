@@ -11,8 +11,8 @@ export function projectHref(p: Project): { to: string; internal: boolean } | nul
   return null;
 }
 
-/** The four the home page leads with, in every world. */
-export const FEATURED_SLUGS = ['selecta', 'dsgn', 'lyric-viewer', 'kaabo'];
+/** The five the home page leads with, in every world. */
+export const FEATURED_SLUGS = ['selecta', 'visual-scraper', 'consolidator', 'lyric-viewer', 'dsgn'];
 
 export function featuredProjects(): Project[] {
   return FEATURED_SLUGS.map((s) => projects.find((p) => p.slug === s)).filter((p): p is Project => Boolean(p));

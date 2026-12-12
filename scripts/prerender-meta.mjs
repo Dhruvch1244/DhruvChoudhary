@@ -17,13 +17,13 @@ const ROUTES = [
   {
     path: '/',
     title: 'Dhruv Choudhary — Software Engineer',
-    description: 'Dhruv Choudhary — Software Engineer building enterprise backend systems, real-time apps, and ML-driven platforms.',
+    description: 'Dhruv Choudhary — Software Engineer building enterprise backend systems, local-AI tools, Rust desktop apps and real-time games.',
     og: 'default',
   },
   {
     path: '/projects',
     title: 'Projects — Dhruv Choudhary',
-    description: "Things I've built: dsgn, Kaabo, Lyric Overlay, Investlytic, SPARK, and more.",
+    description: "Things I've built: Selecta, Visual Scraper, The Consolidator, dsgn, Lyric Overlay, Kaabo, and more.",
     og: 'projects',
   },
   {
@@ -60,6 +60,18 @@ const ROUTES = [
     path: '/projects/selecta',
     title: 'Selecta — Case Study',
     description: 'A local AI DJ: describe the set, it builds and performs it from your own library.',
+    og: 'projects',
+  },
+  {
+    path: '/projects/visual-scraper',
+    title: 'Visual Scraper — Case Study',
+    description: '9,000 jobs from 40 company boards, mapped on a neon 3D globe and scored by a local Claude.',
+    og: 'projects',
+  },
+  {
+    path: '/projects/consolidator',
+    title: 'The Consolidator — Case Study',
+    description: 'Every AI release, agent, benchmark and breakout repo, merged into stacks by Claude.',
     og: 'projects',
   },
   {

@@ -49,6 +49,55 @@ export const caseStudies: CaseStudy[] = [
     github: 'https://github.com/Dhruvch1244/Selecta',
   },
   {
+    slug: 'visual-scraper',
+    name: 'Visual Scraper',
+    tagline: 'Scrape a messy slice of the web and turn it into a globe you can act on.',
+    role: 'Solo developer -- scrapers, geocoding, scoring, map style, extension and UI',
+    summary:
+      'Lens 01 is Job Mapper: every open role from 40 company boards plus three remote-job feeds -- about 9,000 jobs in 300 cities -- mapped on a neon 3D globe and scored against my resume. Each role gets a Claude-written application kit, and a tracker keeps the history of every application.',
+    problem:
+      'Job hunting is forty career pages in forty tabs, each with its own location format, and no way to see where the roles actually are or which ones fit. The goal was one pipeline -- scrape, normalise, geocode, score, draw -- that ends in something you can act on, from orbit down to the office building.',
+    approach: [
+      'Scrapers for the Greenhouse, Lever and Ashby public board APIs plus Remotive, RemoteOK and Arbeitnow, all behind one scheduler that dedupes by key and paces each host -- no fetch loops in route handlers.',
+      'Location parsing as pure, unit-tested TypeScript: "Bengaluru-VTP", "Bangalore, Karnataka", a US state that is not a city, and placeholder strings. Cities are geocoded once and cached in SQLite.',
+      'A custom neon MapLibre style over OpenStreetMap vector tiles: globe projection, glowing roads by class, 3D buildings coloured by height, hex columns per city and great-circle arcs to the best matches. Real office pins come from OpenStreetMap, never guessed.',
+      'A local score (skills, role, seniority, location, freshness) for every job instantly, and a deep match plus a full application kit from the local Claude CLI with every tool disabled -- no API key.',
+      'A Chrome extension that fills Greenhouse, Lever and Ashby forms, including react-select dropdowns driven from the page\'s own world, and never submits.',
+      'Tracker stages are an append-only event log, so every application keeps its full timeline and funnel stats.',
+    ],
+    stack: ['TypeScript', 'React', 'MapLibre GL', 'Hono', 'SQLite', 'Chrome extension', 'Claude CLI'],
+    outcomes: [
+      'About 9,000 live roles in 300 cities on one globe, re-scraped in the background without blocking the UI.',
+      'A virtualized list keeps 10k rows smooth on a phone; the app installs as a PWA over Tailscale.',
+      'From a posting to a tailored cover letter, resume bullets and a filled-in form in a couple of taps.',
+    ],
+    github: 'https://github.com/Dhruvch1244/visual-Scraper',
+  },
+  {
+    slug: 'consolidator',
+    name: 'The Consolidator',
+    tagline: 'Every AI release, agent, benchmark and breakout repo, merged into stacks by Claude.',
+    role: 'Solo developer -- ingestion, Claude pipeline, WebGL scenes, CLI and publishing',
+    summary:
+      'A radar for the AI world that runs on my laptop. It reads 26 sources, has Claude merge one launch seen on OpenRouter, Hugging Face, HN and the lab blog into one stack, and publishes a public, read-only copy to Vercel every day. A Skill Forge grades, splits, fixes and merges agent skill files.',
+    problem:
+      'A model, an agent framework or an MCP server ships every few hours, and the same launch shows up in five places with five names. Keeping up meant reading all of them. The goal was one daily brief that merges the duplicates, knows what is already installed, and says what is worth trying.',
+    approach: [
+      'Ingestion from 26 keyless sources -- Hacker News, the MCP Registry, npm, Hugging Face, OpenRouter, GitHub trending, lab blogs -- through one deduping scheduler, with per-source health recorded.',
+      'All AI through the local Claude Code CLI, serialised and metered with an API-equivalent cost per call. Every JSON reply goes through a sanitiser before anything is rendered.',
+      'Picks that read the laptop first (installed skills, MCP servers, plugins, projects), and installs restricted to an allow-list: plain npx/uvx MCP adds or copying SKILL.md folders, each shown and confirmed.',
+      'WebGL throughout: a particle globe hero with bloom, a raw-WebGL nebula backdrop whose hue follows scroll, holo tilt cards, a CSS-3D radar table and a three.js skill galaxy -- each with a reduced-motion path.',
+      'A daily publish: build a static read-only variant, export only public data, render 1200x630 share cards with headless Chrome, deploy with the Vercel CLI.',
+    ],
+    stack: ['TypeScript', 'React', 'three.js', 'WebGL', 'Hono', 'SQLite', 'Claude CLI', 'Vercel'],
+    outcomes: [
+      'One brief a day instead of 26 tabs, with time travel across every brief ever built and a morning push notification.',
+      'The Skill Forge CLI ships on npm as @dhruvchoudhary/consolidate: one file, no dependencies.',
+      'Benchmarks read from the live leaderboards with a cited source for every number.',
+    ],
+    github: 'https://github.com/Dhruvch1244/The-Consolidator',
+  },
+  {
     slug: 'dsgn',
     name: 'dsgn',
     tagline: 'A cross-AI design philosophy, made usable -- and copy-owned, not installed.',

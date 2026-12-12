@@ -15,9 +15,9 @@ export const profile = {
   instagramHandle: '@dhruv_ch_1',
   spotify: 'https://open.spotify.com/user/nqx5gu3lxttda59rke7he07nw',
   spotifyHandle: 'Spotify profile',
-  tagline: 'I build resilient backend systems, real-time apps, and the occasional game people actually play.',
+  tagline: 'I build resilient backend systems, local-AI tools, native desktop apps in Rust, and the occasional game people actually play.',
   summary:
-    'Software Engineer at Fidelity Investments, working on enterprise Java backend services, large-scale file processing pipelines, and financial data applications. Comfortable across Spring Boot, REST APIs, AWS, Oracle, and Angular -- most at home turning a messy operational problem into a resilient, production-ready system. Outside of work: a real-time card game people actually play over a hotspot, and a lyric overlay with more visual engineering in it than the day job strictly requires.',
+    'Software Engineer at Fidelity Investments, working on enterprise Java backend services, large-scale file processing pipelines, and financial data applications. Comfortable across Spring Boot, REST APIs, AWS, Oracle, and Angular -- most at home turning a messy operational problem into a resilient, production-ready system. Outside of work: an AI DJ with a Rust audio core, a job scraper that maps 9,000 roles on a 3D globe, an AI-news radar that publishes itself every day, and a lyric overlay with more visual engineering in it than the day job strictly requires.',
 };
 
 export type ExperienceEntry = {
@@ -136,6 +136,30 @@ export const projects: Project[] = [
     year: 2026,
     kind: 'dev tool',
     stat: '56 components, 6 AI tools',
+  },
+  {
+    slug: 'visual-scraper',
+    name: 'Visual Scraper',
+    tagline: 'scrape a messy slice of the web, then act on it from a neon 3D globe',
+    description:
+      'Lens 01, Job Mapper: every open role from 40 company boards plus three remote-job feeds -- about 9,000 jobs in 300 cities -- scraped, normalised, geocoded and mapped on a MapLibre globe. A local Claude scores each role against the resume and writes an application kit; a tracker keeps every application as append-only events, and a browser extension fills Greenhouse and Lever forms.',
+    stack: ['TypeScript', 'React', 'MapLibre GL', 'Hono', 'SQLite', 'Claude CLI'],
+    github: 'https://github.com/Dhruvch1244/visual-Scraper',
+    year: 2026,
+    kind: 'platform',
+    stat: '9,000 jobs, 300 cities, one globe',
+  },
+  {
+    slug: 'consolidator',
+    name: 'The Consolidator',
+    tagline: 'every AI release, agent and breakout repo, merged into stacks by Claude',
+    description:
+      'Reads 26 sources (HN, the MCP Registry, Hugging Face, GitHub trending, lab blogs) and has Claude merge them into stacks, benchmark tables and picks that know what is already on the laptop. A Skill Forge grades, splits, fixes and merges agent skill files, drawn as a 3D skill galaxy. It publishes a read-only copy to Vercel every day and ships a one-file CLI on npm.',
+    stack: ['TypeScript', 'React', 'three.js', 'WebGL', 'Hono', 'Claude CLI', 'Vercel'],
+    github: 'https://github.com/Dhruvch1244/The-Consolidator',
+    year: 2026,
+    kind: 'platform',
+    stat: '26 sources, one daily brief',
   },
   {
     slug: 'lyric-viewer',

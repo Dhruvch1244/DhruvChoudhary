@@ -4,6 +4,29 @@
 export type ProjectImage = { slug: string; name: string; alt: string; caption: string; w: number; h: number };
 
 const raw: Record<string, Omit<ProjectImage, 'slug'>[]> = {
+  consolidator: [
+    {
+      name: 'radar',
+      alt: 'The Consolidator radar with stacks as blips',
+      caption: 'The radar: every stack is a blip, its sector is its kind, and the hotter it is the closer it sits to the centre.',
+      w: 1200,
+      h: 750,
+    },
+    {
+      name: 'galaxy',
+      alt: 'The 3D skill galaxy',
+      caption: 'The Skill Galaxy: each skill is a planet ringed by its grade, orbited by the tools and sites it references.',
+      w: 1200,
+      h: 750,
+    },
+    {
+      name: 'stacks',
+      alt: 'Stacks merged by Claude from raw items',
+      caption: 'Stacks: one launch seen on OpenRouter, Hugging Face, HN and the lab blog becomes one card.',
+      w: 1200,
+      h: 750,
+    },
+  ],
   selecta: [
     {
       name: 'cover',
