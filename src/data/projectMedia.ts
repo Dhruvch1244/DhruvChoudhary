@@ -1,21 +1,30 @@
 // Generated from the screenshots in public/projects/<slug>/ (each image ships
 // at 800w and 1600w as WebP). w/h are the 1600w intrinsic size, used to
 // reserve layout space so nothing jumps while images load.
-export type ProjectImage = { slug: string; name: string; alt: string; caption: string; w: number; h: number };
+export type ProjectImage = {
+  slug: string;
+  name: string;
+  alt: string;
+  caption: string;
+  w: number;
+  h: number;
+};
 
 const raw: Record<string, Omit<ProjectImage, 'slug'>[]> = {
   consolidator: [
     {
       name: 'radar',
       alt: 'The Consolidator radar with stacks as blips',
-      caption: 'The radar: every stack is a blip, its sector is its kind, and the hotter it is the closer it sits to the centre.',
+      caption:
+        'The radar: every stack is a blip, its sector is its kind, and the hotter it is the closer it sits to the centre.',
       w: 1200,
       h: 750,
     },
     {
       name: 'galaxy',
       alt: 'The 3D skill galaxy',
-      caption: 'The Skill Galaxy: each skill is a planet ringed by its grade, orbited by the tools and sites it references.',
+      caption:
+        'The Skill Galaxy: each skill is a planet ringed by its grade, orbited by the tools and sites it references.',
       w: 1200,
       h: 750,
     },
@@ -126,9 +135,44 @@ const raw: Record<string, Omit<ProjectImage, 'slug'>[]> = {
   ],
   'lyric-viewer': [
     {
+      name: 'coverglass',
+      alt: 'Lyric Overlay Cover Glass look',
+      caption: 'Cover Glass -- the album art as frosted glass, the line being sung lit up word by word.',
+      w: 1424,
+      h: 745,
+    },
+    {
       name: 'cover',
       alt: 'Lyric Overlay liquid preset',
       caption: 'Liquid -- word-synced lyrics over a live GPU field, the artists dancing along as pixel sprites.',
+      w: 1424,
+      h: 745,
+    },
+    {
+      name: 'coverearth',
+      alt: 'Cover Earth look',
+      caption: 'Cover Earth -- the cover art wrapped around a turning globe that pulses on the kick.',
+      w: 1424,
+      h: 745,
+    },
+    {
+      name: 'studio',
+      alt: 'Studio look',
+      caption: "Studio -- the song's own colours as a lit studio set, cut by the Director on every section change.",
+      w: 1424,
+      h: 745,
+    },
+    {
+      name: 'cover3d',
+      alt: 'Cover 3D look',
+      caption: 'Cover 3D -- the artwork as a stage in space, the camera swinging on the drops.',
+      w: 1424,
+      h: 745,
+    },
+    {
+      name: 'milkdrop',
+      alt: 'MilkDrop mode',
+      caption: 'MilkDrop -- one of 1,755 classic presets, reacting to the live audio under the lyrics.',
       w: 1424,
       h: 745,
     },

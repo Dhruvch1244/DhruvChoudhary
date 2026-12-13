@@ -15,7 +15,8 @@ export const profile = {
   instagramHandle: '@dhruv_ch_1',
   spotify: 'https://open.spotify.com/user/nqx5gu3lxttda59rke7he07nw',
   spotifyHandle: 'Spotify profile',
-  tagline: 'I build resilient backend systems, local-AI tools, native desktop apps in Rust, and the occasional game people actually play.',
+  tagline:
+    'I build resilient backend systems, local-AI tools, native desktop apps in Rust, and the occasional game people actually play.',
   summary:
     'Software Engineer at Fidelity Investments, working on enterprise Java backend services, large-scale file processing pipelines, and financial data applications. Comfortable across Spring Boot, REST APIs, AWS, Oracle, and Angular -- most at home turning a messy operational problem into a resilient, production-ready system. Outside of work: an AI DJ with a Rust audio core, a job scraper that maps 9,000 roles on a 3D globe, an AI-news radar that publishes itself every day, and a lyric overlay with more visual engineering in it than the day job strictly requires.',
 };
@@ -44,7 +45,7 @@ export const experience: ExperienceEntry[] = [
       'Built/enhanced 10+ Java Spring Boot services for enterprise financial apps, processing high-volume fixed-income data.',
       'Designed file pipelines (validation, parsing, orchestration) supporting 200K+ records/file.',
       'Modernized 20+ REST APIs on the FFIO platform: retries, centralized exception handling, structured logging.',
-      'Shipped on Spring Boot, Docker, Kubernetes, AWS, and Angular inside Fidelity\'s enterprise ecosystem.',
+      "Shipped on Spring Boot, Docker, Kubernetes, AWS, and Angular inside Fidelity's enterprise ecosystem.",
     ],
     stack: ['Java', 'Spring Boot', 'MyBatis', 'Oracle', 'Angular', 'Docker', 'Kubernetes', 'AWS'],
   },
@@ -89,11 +90,23 @@ export const education = {
 
 export const skillGroups: { label: string; items: string[] }[] = [
   { label: 'languages', items: ['Java', 'Python', 'JavaScript', 'TypeScript'] },
-  { label: 'backend', items: ['Spring Boot', 'REST APIs', 'MyBatis', 'Apache Spark', 'Hive', 'Kafka', 'JMS Queue'] },
-  { label: 'frontend', items: ['Angular', 'React', 'Next.js', 'Flutter', 'React Native'] },
-  { label: 'cloud_devops', items: ['AWS (S3, EC2, IAM)', 'Docker', 'Kubernetes', 'Jenkins'] },
+  {
+    label: 'backend',
+    items: ['Spring Boot', 'REST APIs', 'MyBatis', 'Apache Spark', 'Hive', 'Kafka', 'JMS Queue'],
+  },
+  {
+    label: 'frontend',
+    items: ['Angular', 'React', 'Next.js', 'Flutter', 'React Native'],
+  },
+  {
+    label: 'cloud_devops',
+    items: ['AWS (S3, EC2, IAM)', 'Docker', 'Kubernetes', 'Jenkins'],
+  },
   { label: 'databases', items: ['Oracle', 'PostgreSQL', 'MongoDB', 'PL/SQL'] },
-  { label: 'machine_learning', items: ['TensorFlow', 'PyTorch', 'Scikit-learn', 'RAG', 'Stable-Baselines3'] },
+  {
+    label: 'machine_learning',
+    items: ['TensorFlow', 'PyTorch', 'Scikit-learn', 'RAG', 'Stable-Baselines3'],
+  },
 ];
 
 export type Project = {
@@ -164,15 +177,15 @@ export const projects: Project[] = [
   {
     slug: 'lyric-viewer',
     name: 'Lyric Overlay',
-    tagline: 'fullscreen beat-aware lyric overlay for Windows',
+    tagline: 'beat-aware synced lyrics over the music video, a 3D cover, or 2,000+ visuals',
     description:
-      'Detects whatever is playing system-wide, shows synced word-level lyrics over nine generative visual presets -- liquid GPU fields, a spinning vinyl deck, a wormhole that anticipates the drop.',
-    stack: ['Rust', 'Tauri v2', 'Canvas/WebGL', 'Windows SMTC'],
+      "Detects whatever is playing system-wide and shows word-synced lyrics over the song's own music video, its cover art as glass, a globe or a 3D stage, or 2,000+ GPU visuals -- with a Director that cuts between looks on the drops.",
+    stack: ['Rust', 'Tauri v2', 'WebGL', 'WASM Whisper', 'SMTC / MPRIS'],
     github: 'https://github.com/Dhruvch1244/lyric-viewer',
     liveUrl: 'https://lyricoverlay.dhruvchoudhary.com/',
     year: 2026,
     kind: 'desktop app',
-    stat: 'installer 116MB -> 30MB',
+    stat: '14 looks + 2,365 visual modes',
   },
   {
     slug: 'kaabo',
@@ -214,7 +227,8 @@ export const projects: Project[] = [
     slug: 'spark',
     name: 'SPARK',
     tagline: 'smart parking reservation system',
-    description: 'Mobile app for reserving parking slots in real time, paired with an admin dashboard for live occupancy monitoring.',
+    description:
+      'Mobile app for reserving parking slots in real time, paired with an admin dashboard for live occupancy monitoring.',
     stack: ['React', 'Express', 'MongoDB Atlas'],
     github: 'https://github.com/Dhruvch1244/Smart-parking-system',
     year: 2024,
@@ -252,7 +266,7 @@ export const kaabo = {
     'Everyone starts with 4 face-down cards. Lowest total wins. Ace = 1, number cards = face value, J = 11, Q = 12, black King = 13, red King = -1.',
     'Look at your own bottom two cards once, at the start of a round.',
     'On your turn: draw from the draw pile or discard pile, then swap it into your row or discard it.',
-    'A card discarded straight from a draw-pile draw can trigger its power: 7/8 peek your own card, 9/10 peek an opponent\'s, J blind-swaps any two cards, Q/King look at two cards then choose whether to swap.',
+    "A card discarded straight from a draw-pile draw can trigger its power: 7/8 peek your own card, 9/10 peek an opponent's, J blind-swaps any two cards, Q/King look at two cards then choose whether to swap.",
     'Anyone can slap a matching rank onto the discard pile out of turn -- right guess drops a card, wrong guess adds a penalty.',
     'Call "Kaabo" instead of drawing to end the round. If your total isn\'t strictly the lowest after the reveal, take a +10 penalty.',
   ],
