@@ -6,6 +6,8 @@
 
 /** Terminal: each project as the commit that defines it. */
 export const commitLine: Record<string, string> = {
+  'visual-scraper': 'feat(map): 9k jobs geocoded onto one globe',
+  consolidator: 'feat(brief): 26 sources -> stacks, published daily',
   selecta: 'feat(planner): prompt -> beatmatched set, phrase-aligned',
   dsgn: "feat(cli): dsgn add button -- copy, don't depend",
   'lyric-viewer': 'perf: electron -> tauri, installer 116MB -> 30MB',
@@ -17,6 +19,8 @@ export const commitLine: Record<string, string> = {
 
 /** Arcade: each project is a stage with a boss to beat. */
 export const arcadeStage: Record<string, { stage: string; boss: string }> = {
+  'visual-scraper': { stage: 'THE GLOBE', boss: '40 career pages in 40 tabs' },
+  consolidator: { stage: 'THE RADAR', boss: 'a thousand AI launches a week' },
   selecta: { stage: 'THE DROP', boss: 'an empty dancefloor' },
   dsgn: { stage: 'THE REGISTRY', boss: 'generic AI-made UI' },
   'lyric-viewer': { stage: 'THE WORMHOLE', boss: 'a 116MB installer' },
@@ -28,6 +32,8 @@ export const arcadeStage: Record<string, { stage: string; boss: string }> = {
 
 /** Iron: each project is a lift, with a coach's note. */
 export const ironLift: Record<string, { lift: string; note: string }> = {
+  'visual-scraper': { lift: 'Farmer\'s carry', note: '9,000 jobs carried across 300 cities.' },
+  consolidator: { lift: 'Daily volume', note: '26 sources a day, every day, no skipped sessions.' },
   selecta: { lift: 'Deadlift', note: 'Heaviest lift on the program: a Rust core and a live audio engine.' },
   dsgn: { lift: 'Overhead press', note: "Lifting everyone else's UI, not just mine." },
   'lyric-viewer': { lift: 'Cut phase', note: 'Dropped 74% of the installer weight, kept every bit of strength.' },
@@ -49,6 +55,8 @@ export const ironSplit: Record<string, string> = {
 
 /** Pit Lane: team radio. */
 export const teamRadio: Record<string, string> = {
+  'visual-scraper': 'Track map is live. 300 cities, every gap marked.',
+  consolidator: 'Data from every garage on the grid. Brief at 8am.',
   selecta: 'Copy, building the set now. Drop in 32 bars.',
   dsgn: "Same setup for every car. Copy the parts, don't rent them.",
   'lyric-viewer': "We've lost 86 megs. Car feels much lighter.",
@@ -70,6 +78,16 @@ export const tyre: Record<string, { code: string; name: string }> = {
 
 /** Night Shift: a journal entry and the cat's verdict. */
 export const journal: Record<string, { time: string; entry: string; cat: string }> = {
+  'visual-scraper': {
+    time: '01:58',
+    entry: 'every open job in the city, glowing on a globe. claude wrote the cover letters.',
+    cat: 'swatted the spinning globe',
+  },
+  consolidator: {
+    time: '04:05',
+    entry: 'the radar reads the whole ai internet so I can sleep. it publishes before I wake up.',
+    cat: 'slept on the keyboard. merged two stacks.',
+  },
   selecta: {
     time: '02:47',
     entry: 'taught it to wait for the phrase before it mixes. it waited. the drop landed on the one.',
