@@ -119,20 +119,28 @@
   pointer-events: none;
 }
 
-/* Narrower screens: one column, the orb above the name. */
+/* Narrower screens: one column. The name comes first; the orb sits under the tagline,
+   so the headline is the first thing on a phone screen. */
 @media (max-width: 1180px) {
   .hero--orb {
-    display: block;
+    display: flex;
+    flex-direction: column;
   }
   .hero__orb {
+    order: 1;
+    align-self: center;
     width: min(400px, 100%);
-    margin: -24px auto 0;
+    margin: 8px auto 0;
+  }
+  .hero--orb .hero__world,
+  .hero--orb .hero__actions {
+    order: 2;
   }
 }
 @media (max-width: 640px) {
   .hero__orb {
-    width: min(340px, 100%);
-    margin: -36px auto 4px;
+    width: min(320px, 100%);
+    margin: 4px auto 0;
   }
 }
 
